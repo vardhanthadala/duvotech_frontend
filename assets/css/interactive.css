@@ -1,0 +1,210 @@
+/* Modern Editorial & Interactive Enhancements (No AI Slop) */
+
+/* 1. Crisp Hero & Role Selector */
+.role-selector {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  background: #f6f7f9;
+  border: 1px solid #e2e4e9;
+  border-radius: 9999px;
+  margin-bottom: 1.5rem;
+}
+
+.role-pill {
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3b3b3b;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.role-pill:hover {
+  color: #0a0a0a;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.role-pill.is-active {
+  background: #0a0a0a;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.12);
+}
+
+.hero-live-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #3b3b3b;
+  background: #ffffff;
+  border: 1px solid #e2e4e9;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5969fc;
+  box-shadow: 0 0 0 3px rgba(89, 105, 252, 0.18);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+/* 2. Interactive Globe Hub Bar */
+.globe-hub-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 760px;
+  margin: -2.5rem auto 0;
+  padding: 0.875rem 1.25rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid #e2e4e9;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -8px rgba(10, 10, 10, 0.08);
+}
+
+.hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.hub-pill {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #3b3b3b;
+  background: #f6f7f9;
+  border: 1px solid #e2e4e9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hub-pill:hover {
+  border-color: #0a0a0a;
+  color: #0a0a0a;
+}
+
+.hub-pill.is-active {
+  background: #5969fc;
+  border-color: #5969fc;
+  color: #ffffff;
+}
+
+.hub-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.8125rem;
+  color: #3b3b3b;
+}
+
+.hub-stat-item strong {
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+/* 3. Logo Marquee Edge Fade */
+.clientlogo-slider {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* 4. Spotlight Service & Testimonial Cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(89, 105, 252, 0.08),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(10, 10, 10, 0.08);
+}
+
+.spotlight-card-dark::before {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(89, 105, 252, 0.16),
+    transparent 45%
+  );
+}
+
+.spotlight-card-dark:hover {
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+}
+
+.card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: #f6f7f9;
+  color: #3b3b3b;
+  border: 1px solid #e2e4e9;
+}
+
+.card-tag-dark {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(89, 105, 252, 0.14);
+  color: #a5b0ff;
+  border: 1px solid rgba(89, 105, 252, 0.28);
+}
+
+/* 5. Tactile Buttons */
+.btn {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
