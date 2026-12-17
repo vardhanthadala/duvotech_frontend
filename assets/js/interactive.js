@@ -90,4 +90,64 @@
       card.style.setProperty("--mouse-y", `${y}px`);
     });
   });
+
+  // 4. Interactive Tech Stack Switcher
+  const stackTabs = document.querySelectorAll("[data-stack-tab]");
+  const stackPanels = document.querySelectorAll("[data-stack-panel]");
+
+  stackTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-stack-tab");
+      stackTabs.forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+
+      stackPanels.forEach((panel) => {
+        if (panel.getAttribute("data-stack-panel") === target) {
+          panel.classList.add("is-active");
+        } else {
+          panel.classList.remove("is-active");
+        }
+      });
+    });
+  });
+
+  // 5. Rolvatech-style Expanding 01/02/03 Challenge Columns
+  const challengeItems = document.querySelectorAll("[data-challenge-item]");
+  challengeItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      challengeItems.forEach((c) => c.classList.remove("is-active"));
+      item.classList.add("is-active");
+    });
+    item.addEventListener("mouseenter", () => {
+      if (window.innerWidth >= 768) {
+        challengeItems.forEach((c) => c.classList.remove("is-active"));
+        item.classList.add("is-active");
+      }
+    });
+  });
+
+  // 6. Careers Role Selector & Application Form Feedback
+  const roleChips = document.querySelectorAll("[data-career-role]");
+  const roleInput = document.getElementById("careers-role-input");
+  roleChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      roleChips.forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      if (roleInput) {
+        roleInput.value = chip.getAttribute("data-career-role") || "";
+      }
+    });
+  });
+
+  const careerForm = document.getElementById("careers-apply-form");
+  const careerStatus = document.getElementById("careers-form-status");
+  if (careerForm && careerStatus) {
+    careerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      careerStatus.textContent = "Application received. Our engineering recruitment team will review your profile within 48 hours.";
+      careerStatus.style.display = "block";
+      careerForm.reset();
+      roleChips.forEach((c) => c.classList.remove("is-active"));
+    });
+  }
 })();
